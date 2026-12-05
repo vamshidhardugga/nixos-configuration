@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   system.stateVersion = "26.05";
@@ -48,14 +48,15 @@
     alsa.enable = true;
     pulse.enable = true;
   };
-  services.displayManager.cosmic-greeter.enable = true;
-  services.desktopManager.cosmic.enable = true;
-  environment.cosmic.excludePackages = with pkgs; [
-    cosmic-edit
-    cosmic-monitor
-    cosmic-player
-    orca
-  ];
+  services.displayManager.gdm.enable = true;
+  services.desktopManager.gnome.enable = true;
+  services.gnome = {
+    core-apps.enable = false;
+    core-developer-tools.enable = false;
+    games.enable = false;
+    evolution-data-server.enable = lib.mkForce false;
+  };
+  environment.gnome.excludePackages = with pkgs; [ gnome-tour ];
   fonts.packages = with pkgs; [
     noto-fonts
     noto-fonts-cjk-sans
@@ -95,8 +96,10 @@
       curl
       devenv
       gh
+      ghostty
       git
       mpv
+      nautilus
       obs-studio
       transmission_4
       unzip
